@@ -7,6 +7,22 @@
 .sctr-main { padding-top: 0; padding-bottom: 0; }
 .sctr-main .wp-block-post-content > * { margin-block-start: 0; margin-block-end: 0; }
 
+/* ---------- Ovládání klávesnicí: zřetelný rámeček kolem prvku, na kterém je fokus ---------- */
+:where(a, button, input, select, textarea, summary, .wp-element-button):focus-visible {
+	outline: 3px solid var(--wp--preset--color--rock-dark);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+.sctr-hero :focus-visible,
+.sctr-seasons :focus-visible,
+.sctr-call :focus-visible,
+.sctr-footer :focus-visible,
+.sctr-header__call :focus-visible { outline-color: var(--wp--preset--color--ink); }
+.sctr-hero :focus-visible,
+.sctr-seasons :focus-visible,
+.sctr-call :focus-visible,
+.sctr-footer :focus-visible { outline-color: #fff; }
+
 /* ---------- Hlavička ---------- */
 .wp-site-blocks > header.wp-block-template-part {
 	position: sticky;
@@ -46,7 +62,6 @@
 .sctr-nav a { text-decoration: none; color: var(--wp--preset--color--ink); }
 .sctr-nav a:hover { color: var(--wp--preset--color--rock); }
 .sctr-header__call .wp-block-button__link { padding: 0.55em 1.1em; font-size: 0.98rem; }
-.sctr-header__call .wp-block-button__link::before { content: "☎ "; }
 
 @media (max-width: 1100px) {
 	.sctr-header__right { gap: 1rem; }
@@ -146,7 +161,7 @@
 	letter-spacing: 0.14em;
 	font-size: 0.85rem;
 	font-weight: 700;
-	color: var(--wp--preset--color--rock-dark);
+	color: var(--wp--preset--color--sage-dark);
 	margin-bottom: 0;
 }
 .sctr-lede { font-size: var(--wp--preset--font-size--large); line-height: 1.55; }
@@ -168,7 +183,7 @@
 	list-style: none;
 	padding: 0;
 	margin: 0;
-	border-top: 2px solid var(--wp--preset--color--ink);
+	border-top: 2px solid var(--wp--preset--color--sage-dark);
 }
 .sctr-facts li {
 	padding: 1rem 0;
@@ -183,7 +198,7 @@
 }
 
 /* ---------- Projížďky ---------- */
-.sctr-rides { background: var(--wp--preset--color--sand-2); }
+.sctr-rides { background: var(--wp--preset--color--sage-light); }
 .sctr-cards { gap: clamp(1rem, 2vw, 1.75rem); margin-top: 0.5rem; }
 .sctr-card {
 	background: #fff;
@@ -249,7 +264,7 @@
 }
 .sctr-know__list li {
 	background: #fff;
-	border-left: 4px solid var(--wp--preset--color--sage);
+	border-left: 4px solid var(--wp--preset--color--sage-dark);
 	border-radius: 6px;
 	padding: 1.1rem 1.25rem;
 	margin: 0;
@@ -324,7 +339,7 @@
 	width: 2.2rem;
 	height: 2.2rem;
 	border-radius: 50%;
-	background: var(--wp--preset--color--rock);
+	background: var(--wp--preset--color--sage-dark);
 	color: #fff;
 	font-family: var(--wp--preset--font-family--heading);
 	font-weight: 700;
@@ -339,7 +354,7 @@
 	text-align: center;
 }
 .sctr-call h2 { color: #fff; margin-bottom: 0.5rem; }
-.sctr-call .sctr-eyebrow { color: #F6D9C4; }
+.sctr-call .sctr-eyebrow { color: #fff; opacity: 1; }
 .sctr-call a { color: #fff; }
 .sctr-call__phone {
 	font-family: var(--wp--preset--font-family--heading);
@@ -353,8 +368,8 @@
 
 /* ---------- Patička ---------- */
 .sctr-footer {
-	background: var(--wp--preset--color--ink);
-	color: #D8CFC4;
+	background: var(--wp--preset--color--sage-deep);
+	color: #DCD8CC;
 	padding-top: 3.5rem;
 	padding-bottom: 2rem;
 	font-size: 0.98rem;
@@ -380,7 +395,7 @@
 	padding-top: 1.25rem;
 	margin-top: 2rem;
 	font-size: 0.88rem;
-	color: #A99D90;
+	color: #B9B4A6;
 }
 
 /* Obyčejné stránky */
@@ -445,3 +460,6 @@
 	from { transform: scale(1.07); }
 	to { transform: scale(1); }
 }
+
+/* Sekce, na kterou skript přesune fokus po skoku z menu, nemá rámeček */
+[tabindex="-1"]:focus { outline: none; }

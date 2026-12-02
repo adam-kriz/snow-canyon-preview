@@ -29,6 +29,13 @@
 		window.scrollTo( { top: Math.max( 0, target ), behavior: ( reduce || instant ) ? 'instant' : 'smooth' } );
 	}
 
+	/* Po skoku přesunout i fokus klávesnice na cíl (důležité pro odkaz
+	   „Skip to content“ a pro lidi, kteří web ovládají klávesou Tab). */
+	function focusTarget( el ) {
+		if ( ! el.hasAttribute( 'tabindex' ) ) el.setAttribute( 'tabindex', '-1' );
+		el.focus( { preventScroll: true } );
+	}
+
 	document.addEventListener( 'click', function ( e ) {
 		var a = e.target.closest( 'a[href*="#"]' );
 		if ( ! a ) return;
@@ -55,7 +62,7 @@
 				if ( done ) return;
 				done = true;
 				document.removeEventListener( 'focusin', onFocus, true );
-				setTimeout( function () { scrollToSection( el, true ); }, 30 );
+				setTimeout( function () { scrollToSection( el, true ); focusTarget( el ); }, 30 );
 			};
 			var onFocus = function ( ev ) {
 				if ( ev.target.closest( '.wp-block-navigation__responsive-container-open' ) ) go();
@@ -64,6 +71,7 @@
 			setTimeout( go, 600 );
 		} else {
 			scrollToSection( el );
+			focusTarget( el );
 		}
 	} );
 
