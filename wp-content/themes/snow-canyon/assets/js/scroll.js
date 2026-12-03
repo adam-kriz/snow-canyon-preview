@@ -10,21 +10,47 @@
 		return ( h ? h.offsetHeight : 0 ) + ( admin ? admin.offsetHeight : 0 );
 	}
 
+	/*
+	 * Kam skočit:
+	 *  1) sekce se vejde celá → vycentrovat ji,
+	 *  2) vejde se aspoň její obsah (bez horního a dolního okraje) → vycentrovat obsah,
+	 *  3) nevejde se ani obsah → začátek sekce přesně pod hlavičku.
+	 * Sekce jsou v CSS aspoň tak vysoké jako obrazovka, takže 1) a 3) vypadají stejně:
+	 * na obrazovce je vždy jen ta jedna sekce.
+	 */
+	/* Výška hlavičky pro CSS (sekce jsou aspoň na celou obrazovku pod hlavičkou) */
+	function setHeadVar() {
+		document.documentElement.style.setProperty( '--sctr-head', headerHeight() + 'px' );
+	}
+	setHeadVar();
+	window.addEventListener( 'resize', setHeadVar );
+
+	/* Roční kalendář u „Where we ride“: vyznačit aktuální měsíc (utažský čas),
+	   ať je správně i ve statickém náhledu. */
+	try {
+		var month = parseInt( new Intl.DateTimeFormat( 'en-US', { timeZone: 'America/Denver', month: 'numeric' } ).format( new Date() ), 10 );
+		document.querySelectorAll( '[data-sctr-month]' ).forEach( function ( el ) {
+			el.classList.toggle( 'is-now', parseInt( el.getAttribute( 'data-sctr-month' ), 10 ) === month );
+		} );
+	} catch ( e ) {}
+	window.addEventListener( 'load', setHeadVar );
+
 	function scrollToSection( el, instant ) {
 		var top = el.getBoundingClientRect().top + window.scrollY;
 		var head = headerHeight();
 		var free = window.innerHeight - head;
 		var h = el.offsetHeight;
-		/* Sekce se nevejde celá? Zkusit vycentrovat aspoň obsah bez okrajů. */
-		if ( h > free ) {
-			var cs = getComputedStyle( el );
-			var pt = parseFloat( cs.paddingTop ) || 0;
-			var inner = h - pt - ( parseFloat( cs.paddingBottom ) || 0 );
-			if ( inner <= free ) { top += pt; h = inner; }
+		var cs = getComputedStyle( el );
+		var pt = parseFloat( cs.paddingTop ) || 0;
+		var inner = h - pt - ( parseFloat( cs.paddingBottom ) || 0 );
+		var target;
+		if ( h <= free + 2 ) {
+			target = top - head - ( free - h ) / 2;           // sekce = obrazovka → přesně pod hlavičku
+		} else if ( inner <= free - 16 ) {
+			target = top + pt - head - ( free - inner ) / 2;  // vysoká sekce, ale obsah se vejde
+		} else {
+			target = top - head;                               // nevejde se ani obsah → začátek sekce pod hlavičku
 		}
-		var target = h < free
-			? top - head - ( free - h ) / 2
-			: top - head;
 		var reduce = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 		window.scrollTo( { top: Math.max( 0, target ), behavior: ( reduce || instant ) ? 'instant' : 'smooth' } );
 	}
