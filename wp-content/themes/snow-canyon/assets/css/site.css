@@ -14,13 +14,7 @@
 	border-radius: 4px;
 }
 .sctr-hero :focus-visible,
-.sctr-seasons :focus-visible,
-.sctr-call :focus-visible,
-.sctr-footer :focus-visible,
-.sctr-header__call :focus-visible { outline-color: var(--wp--preset--color--ink); }
-.sctr-hero :focus-visible,
-.sctr-seasons :focus-visible,
-.sctr-call :focus-visible,
+.sctr-know :focus-visible,
 .sctr-footer :focus-visible { outline-color: #fff; }
 
 /* ---------- Hlavička ---------- */
@@ -31,22 +25,12 @@
 }
 .admin-bar .wp-site-blocks > header.wp-block-template-part { top: var(--wp-admin--admin-bar--height, 32px); }
 
-/* Rozmazané pozadí je na samostatné vrstvě (::before). backdrop-filter přímo
-   na hlavičce by „uvěznil“ otevřené mobilní menu do výšky hlavičky. */
 .sctr-header {
 	position: relative;
-	border-bottom: 1px solid rgba(42, 33, 27, 0.08);
+	background: var(--wp--preset--color--sand);
+	border-bottom: 1px solid rgba(42, 33, 27, 0.12);
 	padding: 0.7rem clamp(1rem, 4vw, 2.5rem);
 	gap: 1.5rem;
-}
-.sctr-header::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	z-index: -1;
-	background: rgba(251, 246, 239, 0.94);
-	backdrop-filter: blur(8px);
-	-webkit-backdrop-filter: blur(8px);
 }
 .sctr-brand {
 	font-family: var(--wp--preset--font-family--heading);
@@ -115,351 +99,183 @@
 
 /* ---------- Úvod (hero) ---------- */
 .sctr-hero.wp-block-cover {
-	padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem) clamp(2.5rem, 7vw, 5rem);
-}
-.sctr-hero .wp-block-cover__background {
-	background: linear-gradient(180deg, rgba(42, 33, 27, 0.05) 30%, rgba(42, 33, 27, 0.78) 100%) !important;
-	opacity: 1 !important;
+	padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem) clamp(2rem, 5vw, 3.5rem);
 }
 .sctr-hero .wp-block-cover__inner-container { width: 100%; color: #fff; }
-.sctr-kicker {
-	text-transform: uppercase;
-	letter-spacing: 0.14em;
-	font-weight: 700;
-	font-size: 0.9rem;
-	margin: 0 0 0.6rem;
-}
 /* Nadpis přes celou šířku na jeden řádek (přání Patty) */
 .sctr-hero .sctr-title {
 	color: #fff;
 	font-size: clamp(1.45rem, 8.5vw, 10.5rem);
 	line-height: 0.95;
-	letter-spacing: -0.015em;
+	letter-spacing: -0.01em;
 	white-space: nowrap;
 	max-width: none;
 	margin: 0;
-	text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25);
+	text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
 }
 .sctr-hero__lede {
 	font-size: clamp(1.1rem, 1.6vw, 1.4rem);
 	max-width: 38rem;
-	margin: 1.1rem 0 0;
+	margin: 1rem 0 0;
+	text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
-.sctr-hero__buttons { margin-top: 1.6rem; gap: 0.75rem; }
-.sctr-hero .is-style-outline .wp-block-button__link {
-	color: #fff;
-	border: 2px solid rgba(255, 255, 255, 0.85);
-	background: transparent;
-}
-.sctr-hero .is-style-outline .wp-block-button__link:hover { background: rgba(255, 255, 255, 0.14); }
+.sctr-hero__buttons { margin-top: 1.4rem; }
 
-/* ---------- Společné pro sekce ---------- */
-.sctr-section { padding-top: clamp(3.5rem, 8vw, 6.5rem); padding-bottom: clamp(3.5rem, 8vw, 6.5rem); }
-.sctr-section h2 { margin-top: 0.2rem; margin-bottom: 1.5rem; }
-.sctr-eyebrow {
-	text-transform: uppercase;
-	letter-spacing: 0.14em;
-	font-size: 0.85rem;
-	font-weight: 700;
-	color: var(--wp--preset--color--sage-dark);
-	margin-bottom: 0;
-}
+/* ---------- Společné ---------- */
+.sctr-section { padding-top: clamp(3rem, 7vw, 5.5rem); padding-bottom: clamp(3rem, 7vw, 5.5rem); }
+.sctr-section h2 { margin-top: 0; margin-bottom: 1.5rem; }
 .sctr-lede { font-size: var(--wp--preset--font-size--large); line-height: 1.55; }
-
 .is-style-outline .wp-block-button__link {
 	background: transparent;
 	color: var(--wp--preset--color--rock-dark);
 	border: 2px solid currentColor;
 }
-.is-style-outline .wp-block-button__link:hover {
-	background: var(--wp--preset--color--rock-dark);
-	color: #fff;
-	border-color: var(--wp--preset--color--rock-dark);
+.wp-element-button { transition: background-color 0.2s ease, color 0.2s ease; }
+
+/* Fotky projížděk a cesty: obyčejně, bez rámečku a bez natočení */
+.sctr-snap img,
+.sctr-directions__img img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 3px;
 }
 
 /* ---------- Intro ---------- */
 .sctr-intro__cols { gap: clamp(2rem, 5vw, 5rem); }
-.sctr-facts {
-	list-style: none;
-	padding: 0;
-	margin: 0;
-	border-top: 2px solid var(--wp--preset--color--sage-dark);
-}
-.sctr-facts li {
-	padding: 1rem 0;
-	border-bottom: 1px solid rgba(42, 33, 27, 0.15);
-	color: var(--wp--preset--color--muted);
-}
+.sctr-facts { list-style: none; padding: 0; margin: 0.4rem 0 0; }
+.sctr-facts li { margin: 0 0 1.1rem; color: var(--wp--preset--color--muted); }
 .sctr-facts strong {
 	display: block;
 	font-family: var(--wp--preset--font-family--heading);
-	font-size: 1.35rem;
-	color: var(--wp--preset--color--ink);
+	font-size: 1.3rem;
+	color: var(--wp--preset--color--sage-dark);
 }
 
-/* ---------- Projížďky ---------- */
-.sctr-rides { background: var(--wp--preset--color--sage-light); }
-.sctr-cards { gap: clamp(1rem, 2vw, 1.75rem); margin-top: 0.5rem; }
-.sctr-card {
-	background: #fff;
-	border-radius: 10px;
-	overflow: hidden;
-	box-shadow: 0 1px 2px rgba(42, 33, 27, 0.06), 0 10px 30px rgba(42, 33, 27, 0.08);
-	display: flex;
-	flex-direction: column;
-}
-.sctr-card > * { margin: 0 !important; }
-.sctr-card__img img { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; display: block; }
-.sctr-card__body {
-	padding: 1.4rem 1.5rem 1.6rem;
-	display: flex;
-	flex-direction: column;
-	flex: 1;
-}
-.sctr-card__body > * { margin: 0 0 0.6rem; }
-.sctr-card__body h3 { margin-bottom: 0.15rem; }
-.sctr-card__meta { color: #566444; font-weight: 700; }
-.sctr-card__price {
-	margin-top: auto !important;
-	margin-bottom: 0 !important;
-	padding-top: 0.75rem;
-	font-family: var(--wp--preset--font-family--heading);
-	font-size: 2.1rem;
-	font-weight: 700;
-	color: var(--wp--preset--color--rock);
-	line-height: 1.1;
-}
-.sctr-card__price span {
-	font-family: var(--wp--preset--font-family--body);
-	font-size: 0.95rem;
+/* ---------- Projížďky: tři vedle sebe, bez karet ---------- */
+.sctr-rides { background-color: var(--wp--preset--color--sand-2); }
+.sctr-rides__cols { gap: clamp(1.5rem, 3vw, 2.75rem); margin-top: 0.5rem; }
+.sctr-ride > * { margin-top: 0; margin-bottom: 0.7rem; }
+.sctr-ride .sctr-snap { margin-bottom: 1.1rem; }
+/* Stejný ořez fotek, ať jsou sloupce srovnané */
+.sctr-ride .sctr-snap img { aspect-ratio: 2 / 1; object-fit: cover; }
+.sctr-ride h3 { margin-bottom: 0.25rem; }
+.sctr-ride__meta {
+	color: var(--wp--preset--color--sage-dark);
 	font-weight: 500;
-	color: var(--wp--preset--color--muted);
+	padding-bottom: 0.7rem;
+	border-bottom: 1px solid rgba(42, 33, 27, 0.15);
 }
-.sctr-badge {
-	align-self: flex-start;
-	background: var(--wp--preset--color--rock);
-	color: #fff;
-	font-size: 0.78rem;
-	font-weight: 700;
-	text-transform: uppercase;
-	letter-spacing: 0.1em;
-	padding: 0.25em 0.7em;
-	border-radius: 4px;
+.sctr-ride__meta strong {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 1.5rem;
+	color: var(--wp--preset--color--rock-dark);
 }
-.sctr-card--premier { outline: 2px solid var(--wp--preset--color--rock); }
-.sctr-rides__note {
-	margin-top: 2rem;
-	font-size: var(--wp--preset--font-size--large);
-	max-width: 52rem;
-}
+.sctr-ride__note { font-style: italic; color: var(--wp--preset--color--rock-dark); }
+.sctr-rides__note { margin-top: clamp(1.5rem, 4vw, 2.5rem); max-width: 46rem; }
 
-/* ---------- Good to know ---------- */
+/* ---------- Good to Know: tmavě zelený pruh, přehledná mřížka ---------- */
+.sctr-know { background-color: var(--wp--preset--color--sage-dark); color: #EAE6DC; }
+.sctr-know h2 { color: #fff; }
+.sctr-know a { color: #fff; }
 .sctr-know__list {
 	list-style: none;
 	padding: 0;
-	margin: 0.5rem 0 0;
+	margin: 0;
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
-	gap: 1rem;
+	grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+	gap: 1.6rem 2.5rem;
 }
 .sctr-know__list li {
-	background: #fff;
-	border-left: 4px solid var(--wp--preset--color--sage-dark);
-	border-radius: 6px;
-	padding: 1.1rem 1.25rem;
 	margin: 0;
+	padding-top: 0.9rem;
+	border-top: 1px solid rgba(255, 255, 255, 0.28);
 }
 .sctr-know__list strong {
 	display: block;
 	font-family: var(--wp--preset--font-family--heading);
-	font-size: 1.25rem;
+	font-size: 1.2rem;
+	color: #fff;
 	margin-bottom: 0.25rem;
 }
 
-/* ---------- Sezóny ---------- */
-.sctr-seasons {
-	background: var(--wp--preset--color--sage-dark);
-	color: #F3EEE4;
-}
-.sctr-seasons h2, .sctr-seasons h3 { color: #fff; }
-.sctr-seasons .sctr-eyebrow { color: #D9B48F; }
-.sctr-seasons__cols { gap: clamp(1rem, 3vw, 2.5rem); }
-.sctr-season {
-	border: 1px solid rgba(255, 255, 255, 0.2);
-	border-radius: 10px;
-	padding: 1.6rem 1.75rem;
-}
-.sctr-season h3 { margin-top: 0.2rem; }
-.sctr-season__when {
-	font-weight: 700;
-	color: #D9B48F;
-	margin: 0;
-}
-.sctr-seasons .is-style-outline .wp-block-button__link { color: #fff; }
-.sctr-seasons .is-style-outline .wp-block-button__link:hover {
-	background: #fff;
-	color: var(--wp--preset--color--sage-dark);
-	border-color: #fff;
-}
+/* ---------- Sezóny (písková, zelené akcenty) ---------- */
+.sctr-seasons__cols { gap: clamp(1.5rem, 5vw, 5rem); }
+.sctr-season h3 { margin-top: 0.1rem; }
+.sctr-season__when { font-weight: 700; color: var(--wp--preset--color--sage-dark); margin: 0; }
 
 /* ---------- Majitelka ---------- */
+/* Béžové pozadí, aby se Your Proprietor oddělil od sezón nad sebou i od cesty pod sebou */
+.sctr-proprietor { background-color: var(--wp--preset--color--sand-2); }
 .sctr-proprietor__cols { gap: clamp(2rem, 5vw, 5rem); }
-.sctr-logo { margin: 0 auto; max-width: 340px; }
-.sctr-logo img {
-	background: #fff;
-	border-radius: 16px;
-	padding: 6%;
-	box-shadow: 0 10px 40px rgba(42, 33, 27, 0.12);
-	aspect-ratio: 1;
-	object-fit: contain;
-	width: 100%;
-	height: auto;
-}
+.sctr-logo { margin: 0 auto; max-width: 260px; }
+/* Bílé pozadí loga „zmizí“ do pískového podkladu */
+.sctr-logo img { mix-blend-mode: multiply; width: 100%; height: auto; }
 .sctr-press { color: var(--wp--preset--color--muted); }
 
 /* ---------- Cesta ---------- */
-.sctr-directions { background: var(--wp--preset--color--sand-2); }
-.sctr-directions__img img { width: 100%; border-radius: 10px; display: block; }
-.sctr-directions__img figcaption { color: var(--wp--preset--color--muted); font-size: 0.95rem; margin-top: 0.5rem; }
-.sctr-steps {
-	counter-reset: step;
-	list-style: none;
-	padding: 0;
-	margin-top: 2rem;
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-	gap: 1.25rem;
+.sctr-directions__img figcaption {
+	color: var(--wp--preset--color--muted);
+	font-size: 0.95rem;
+	font-style: italic;
+	margin-top: 0.8rem;
 }
-.sctr-steps li { counter-increment: step; position: relative; padding-top: 3rem; }
-.sctr-steps li::before {
-	content: counter(step);
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: 2.2rem;
-	height: 2.2rem;
-	border-radius: 50%;
-	background: var(--wp--preset--color--sage-dark);
-	color: #fff;
+.sctr-steps { padding-left: 1.3rem; margin-top: 2rem; max-width: 46rem; }
+.sctr-steps li { margin-bottom: 0.8rem; padding-left: 0.3rem; }
+.sctr-steps li::marker {
 	font-family: var(--wp--preset--font-family--heading);
 	font-weight: 700;
-	display: grid;
-	place-items: center;
+	color: var(--wp--preset--color--sage-dark);
 }
 
-/* ---------- Výzva k zavolání ---------- */
-.sctr-call {
-	background: var(--wp--preset--color--rock);
-	color: #fff;
-	text-align: center;
-}
-.sctr-call h2 { color: #fff; margin-bottom: 0.5rem; }
-.sctr-call .sctr-eyebrow { color: #fff; opacity: 1; }
-.sctr-call a { color: #fff; }
-.sctr-call__phone {
-	font-family: var(--wp--preset--font-family--heading);
-	font-weight: 700;
-	font-size: clamp(2.6rem, 8vw, 5rem);
-	line-height: 1.1;
-	margin: 0.5rem 0;
-}
-.sctr-call__phone a { text-decoration: none; }
-.sctr-call__phone a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
-
-/* ---------- Patička ---------- */
+/* ---------- Patička (zelená, s výzvou k zavolání) ---------- */
 .sctr-footer {
-	background: var(--wp--preset--color--sage-deep);
+	background-color: var(--wp--preset--color--sage-deep);
 	color: #DCD8CC;
-	padding-top: 3.5rem;
+	padding-top: clamp(3rem, 7vw, 5rem);
 	padding-bottom: 2rem;
 	font-size: 0.98rem;
 }
 .sctr-footer a { color: #fff; }
+.sctr-footer__call { gap: 1.5rem; margin-bottom: 3rem; }
+.sctr-footer__call p { margin: 0 0 0.3rem; font-size: 1.1rem; }
+.sctr-footer__call h2 { color: #fff; margin: 0; }
+.sctr-footer__phone {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 700;
+	font-size: clamp(2.4rem, 6vw, 4.2rem) !important;
+	line-height: 1;
+	margin: 0 !important;
+}
+.sctr-footer__phone a { text-decoration: none; }
+.sctr-footer__phone a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+@media (min-width: 782px) { .sctr-footer__phone { text-align: right; } }
+.sctr-footer__cols { border-top: 1px solid rgba(255, 255, 255, 0.18); padding-top: 2rem; }
 .sctr-footer__name {
 	font-family: var(--wp--preset--font-family--heading);
-	font-size: 1.5rem;
+	font-size: 1.4rem;
 	font-weight: 700;
 	color: #fff;
-	margin-bottom: 0.5rem;
+	margin-bottom: 0.4rem;
 }
-.sctr-footer__label {
-	text-transform: uppercase;
-	letter-spacing: 0.12em;
-	font-size: 0.8rem;
-	font-weight: 700;
-	color: #D9B48F;
-	margin-bottom: 0.5rem;
+.sctr-footer__copy { margin-top: 2rem; font-size: 0.88rem; color: #B9B4A6; }
+
+/* ---------- Jemná textura papíru na pískových i zelených plochách ---------- */
+body, .sctr-rides, .sctr-know, .sctr-proprietor, .sctr-footer, .sctr-header {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .14 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.sctr-footer__copy {
-	border-top: 1px solid rgba(255, 255, 255, 0.12);
-	padding-top: 1.25rem;
-	margin-top: 2rem;
-	font-size: 0.88rem;
-	color: #B9B4A6;
+
+/* ---------- Animace: jen tiché objevení (opacity), přehrává se pokaždé ---------- */
+@media (prefers-reduced-motion: no-preference) {
+	.sctr-js .sctr-section > * {
+		opacity: 0;
+		transition: opacity 0.45s ease;
+	}
+	.sctr-js .sctr-section > .is-in { opacity: 1; }
 }
 
 /* Obyčejné stránky */
 .sctr-page { padding-top: 3rem; padding-bottom: 4rem; min-height: 50vh; }
-
-/* ---------- Animace (jemné, viz assets/js/animations.js) ---------- */
-.sctr-header { transition: box-shadow 0.3s ease; }
-.wp-site-blocks > header.is-scrolled .sctr-header { box-shadow: 0 6px 20px rgba(42, 33, 27, 0.08); }
-
-@media (prefers-reduced-motion: no-preference) {
-	/* Úvod: fotka se pomalu „usadí“, texty naskočí po sobě */
-	.sctr-hero .wp-block-cover__image-background { animation: sctr-settle 2.4s cubic-bezier(.2, .7, .2, 1) both; }
-	.sctr-hero .wp-block-cover__inner-container > * { animation: sctr-rise 0.9s cubic-bezier(.2, .7, .2, 1) both; }
-	.sctr-hero .wp-block-cover__inner-container > :nth-child(1) { animation-delay: 0.15s; }
-	.sctr-hero .wp-block-cover__inner-container > :nth-child(2) { animation-delay: 0.3s; }
-	.sctr-hero .wp-block-cover__inner-container > :nth-child(3) { animation-delay: 0.45s; }
-	.sctr-hero .wp-block-cover__inner-container > :nth-child(4) { animation-delay: 0.6s; }
-	/* Úvod mimo obrazovku: animace vypnutá, po návratu se přehraje znovu */
-	.sctr-hero.is-out .wp-block-cover__image-background,
-	.sctr-hero.is-out .wp-block-cover__inner-container > * { animation: none; }
-
-	/* Sekce: objeví se při scrollování */
-	.sctr-js .sctr-section > :not(.sctr-cards):not(.sctr-know__list):not(.sctr-steps):not(.sctr-seasons__cols),
-	.sctr-js .sctr-cards > .sctr-card,
-	.sctr-js .sctr-know__list > li,
-	.sctr-js .sctr-steps > li,
-	.sctr-js .sctr-seasons__cols > .sctr-season {
-		opacity: 0;
-		transform: translateY(22px);
-		transition:
-			opacity 0.7s ease var(--sctr-d, 0s),
-			transform 0.8s cubic-bezier(.2, .7, .2, 1) var(--sctr-d, 0s),
-			box-shadow 0.3s ease;
-	}
-	.sctr-js .sctr-section > .is-in:not(.sctr-cards):not(.sctr-know__list):not(.sctr-steps):not(.sctr-seasons__cols),
-	.sctr-js .sctr-cards > .sctr-card.is-in,
-	.sctr-js .sctr-know__list > li.is-in,
-	.sctr-js .sctr-steps > li.is-in,
-	.sctr-js .sctr-seasons__cols > .sctr-season.is-in {
-		opacity: 1;
-		transform: none;
-	}
-
-	/* Karty projížděk se při najetí myší lehce zvednou */
-	.sctr-js .sctr-cards > .sctr-card.is-in:hover {
-		transform: translateY(-4px);
-		box-shadow: 0 2px 4px rgba(42, 33, 27, 0.06), 0 18px 40px rgba(42, 33, 27, 0.13);
-	}
-	.sctr-card__img img { transition: transform 0.8s cubic-bezier(.2, .7, .2, 1); }
-	.sctr-card:hover .sctr-card__img img { transform: scale(1.04); }
-	.sctr-card__img { overflow: hidden; }
-
-	.wp-element-button { transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease; }
-	.wp-element-button:hover { transform: translateY(-1px); }
-}
-
-@keyframes sctr-rise {
-	from { opacity: 0; transform: translateY(18px); }
-	to { opacity: 1; transform: none; }
-}
-@keyframes sctr-settle {
-	from { transform: scale(1.07); }
-	to { transform: scale(1); }
-}
 
 /* Sekce, na kterou skript přesune fokus po skoku z menu, nemá rámeček */
 [tabindex="-1"]:focus { outline: none; }
