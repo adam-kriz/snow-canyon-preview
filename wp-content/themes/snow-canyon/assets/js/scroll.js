@@ -28,14 +28,26 @@
 		var rides = document.getElementById( 'rides' );
 		var next = rides && rides.querySelector( 'h2 + *' );
 		if ( next ) {
-			var bar = document.querySelector( '.sctr-mbar' );
-			var barH = bar && getComputedStyle( bar ).display !== 'none' ? bar.offsetHeight : 0;
+			/* Spodní lišta je na začátku schovaná (ukáže se až po odjetí tlačítka v úvodu). */
 			var peek = next.getBoundingClientRect().top - rides.getBoundingClientRect().top - 4; // konec těsně nad textem pod nadpisem
-			root.style.setProperty( '--sctr-hero-h', Math.round( window.innerHeight - headerHeight() - barH - peek ) + 'px' );
+			root.style.setProperty( '--sctr-hero-h', Math.round( window.innerHeight - headerHeight() - peek ) + 'px' );
 		}
 	}
 	setHeadVar();
 	window.addEventListener( 'resize', setHeadVar );
+
+	/* Spodní lišta „Call to book“: jen když tlačítko Call v úvodu není vidět. */
+	var mbar = document.querySelector( '.sctr-mbar' );
+	var heroCall = document.querySelector( '.sctr-hero__buttons' );
+	if ( mbar ) {
+		if ( heroCall && 'IntersectionObserver' in window ) {
+			new IntersectionObserver( function ( entries ) {
+				mbar.classList.toggle( 'is-shown', ! entries[ 0 ].isIntersecting );
+			} ).observe( heroCall );
+		} else {
+			mbar.classList.add( 'is-shown' );
+		}
+	}
 
 	/* Přepínač sezóny u jízd: na začátku otevřít aktuální sezónu (podle
 	   html[data-sctr-season], ať to sedí i ve statickém náhledu), klik přepne. */

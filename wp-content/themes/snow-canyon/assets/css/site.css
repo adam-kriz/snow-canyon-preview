@@ -173,29 +173,28 @@ html[data-sctr-season="winter"] .sctr-when-summer { display: none !important; }
 	margin: 1rem 0 0;
 	text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
-.sctr-hero__facts {
-	list-style: none;
-	padding: 0;
-	margin: 1rem 0 0;
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.3rem 1.4rem;
-	font-family: var(--wp--preset--font-family--heading);
-	font-weight: 600;
-	font-size: clamp(1.05rem, 1.5vw, 1.3rem);
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
-	text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
-}
-.sctr-hero__facts li { margin: 0; }
 .sctr-hero__buttons { margin-top: 1.5rem; gap: 0.75rem; }
-.sctr-hero .is-style-outline .wp-block-button__link { color: #fff; border-color: rgba(255, 255, 255, 0.9); }
-.sctr-hero .is-style-outline .wp-block-button__link:hover { background: rgba(255, 255, 255, 0.15); }
-/* Telefon na výšku: bez tlačítek (volá se ze spodní lišty), fakta pod sebou */
+/* „Liquid glass“: průhledné tlačítko s obrysem a rozmazaným pozadím (Adam 4. 12. 2026) */
+.sctr-hero .sctr-hero__buttons .wp-block-button__link {
+	background: linear-gradient(160deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06));
+	border: 1.5px solid rgba(255, 255, 255, 0.7);
+	border-radius: 999px;
+	color: #fff;
+	-webkit-backdrop-filter: blur(14px) saturate(160%);
+	backdrop-filter: blur(14px) saturate(160%);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 20px rgba(0, 0, 0, 0.18);
+	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+	transition: background 0.2s ease, border-color 0.2s ease;
+}
+.sctr-hero .sctr-hero__buttons .wp-block-button__link:hover {
+	background: linear-gradient(160deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.12));
+	border-color: #fff;
+}
+/* Telefon na výšku: tlačítko Call zůstává v úvodu; spodní lišta se ukáže až
+   když úvodní tlačítko odjede z obrazovky (scroll.js, .is-shown). */
 @media (max-width: 600px) {
-	.sctr-hero .sctr-hero__buttons { display: none; }
 	.sctr-hero.wp-block-cover { padding-bottom: 2.5rem; }
-	.sctr-hero__facts { flex-direction: column; font-size: 1rem; }
+	.sctr-hero__buttons { margin-top: 1.2rem; }
 }
 
 /* ---------- Jízdy a ceny ---------- */
@@ -279,9 +278,8 @@ html[data-sctr-season="winter"] .sctr-when-summer { display: none !important; }
 .sctr-rides[data-sctr-tab="summer"] [data-sctr-panel="winter"],
 .sctr-rides[data-sctr-tab="winter"] [data-sctr-panel="summer"] { display: none; }
 
-.sctr-where { margin-bottom: 1.4rem; max-width: 46rem; }
-.sctr-where p { margin: 0 0 0.3rem; }
-.sctr-where__directions { margin-top: 0.5rem; }
+.sctr-where { margin: 0 0 1.4rem; }
+.sctr-where__directions { margin-top: 1.4rem; }
 .sctr-where__directions summary {
 	cursor: pointer;
 	font-family: var(--wp--preset--font-family--heading);
@@ -396,17 +394,28 @@ html[data-sctr-season="winter"] .sctr-when-summer { display: none !important; }
 		z-index: 60;
 		display: block;
 		padding: 0.55rem 0.75rem calc(0.55rem + env(safe-area-inset-bottom));
-		background: var(--wp--preset--color--lava);
-		box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.08);
+		background: none;
+		pointer-events: none;
+		opacity: 0;
+		transform: translateY(0.75rem);
+		visibility: hidden;
+		transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
 	}
+	.sctr-mbar.is-shown { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
 	.sctr-mbar__call {
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		gap: 0.55rem;
 		min-height: 3rem;
-		border-radius: 3px;
-		background: var(--wp--preset--color--rock);
+		pointer-events: auto;
+		/* „Liquid glass“: plove nad stránkou; tmavší sklo, aby byl bílý text čitelný i na světlém pozadí */
+		border-radius: 999px;
+		border: 1.5px solid rgba(255, 255, 255, 0.65);
+		background: linear-gradient(160deg, rgba(60, 50, 44, 0.42), rgba(34, 30, 27, 0.55));
+		-webkit-backdrop-filter: blur(16px) saturate(170%);
+		backdrop-filter: blur(16px) saturate(170%);
+		box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
 		color: #fff;
 		text-decoration: none;
 		font-family: var(--wp--preset--font-family--heading);
