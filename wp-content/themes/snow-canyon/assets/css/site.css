@@ -1,10 +1,10 @@
 /*
  * Snow Canyon Trail Rides – vzhled (doplňky k theme.json)
  *
- * Identita „láva, pískovec a šalvěj“: Pattyin vlastní popis Snow Canyonu
- * (černá láva přes červený a bílý pískovec) + šalvějová zelená. Nadpisy
- * Barlow Condensed (styl ukazatelů v národních parcích), text Literata,
- * vrstevnice z turistické mapy jako motiv na tmavých plochách.
+ * Verze 4. 12. 2026 podle Pattyina feedbacku: jedna krátká stránka
+ * (úvod, jízdy a ceny s přepínačem sezóny, Good to know, Your Proprietor,
+ * patička). Klidně, světle, málo prvků. Barvy a písma zůstávají
+ * (pískovec, šalvěj, láva; Barlow Condensed + Literata).
  */
 
 /* ---------- Základ ---------- */
@@ -14,7 +14,6 @@ body { text-rendering: optimizeLegibility; }
 .sctr-main { padding-top: 0; padding-bottom: 0; }
 .sctr-main .wp-block-post-content > * { margin-block-start: 0; margin-block-end: 0; }
 
-/* Vnitřní šířka dynamických sekcí (stejná jako u bloků WordPressu) */
 .sctr-wrap {
 	--sctr-pad: var(--wp--style--root--padding-left, clamp(1rem, 4vw, 2.5rem));
 	width: 100%;
@@ -23,51 +22,33 @@ body { text-rendering: optimizeLegibility; }
 	padding-inline: var(--sctr-pad);
 	box-sizing: border-box;
 }
-.sctr-section { padding-top: clamp(3.25rem, 7vw, 5.75rem); padding-bottom: clamp(3.25rem, 7vw, 5.75rem); }
-
-/* Každá sekce úvodní stránky aspoň na celou obrazovku (bez hlavičky) a obsah svisle
-   uprostřed. Klik v menu pak vždy ukáže jen tu jednu sekci, hezky vycentrovanou.
-   --sctr-head (výška hlavičky) nastavuje scroll.js. Strop 60rem, aby na velkých
-   monitorech nevznikaly obří prázdné plochy. */
-.sctr-main:not(.sctr-page) .sctr-section:not(.sctr-proprietor):not(.sctr-faq) {
-	box-sizing: border-box;
-	min-height: min(calc(100svh - var(--sctr-head, 4.25rem)), 60rem);
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-}
-/* Ve flexu by se bloky se zarovnáním na střed (margin auto) smrštily na šířku textu */
-.sctr-main:not(.sctr-page) .sctr-section.is-layout-constrained:not(.sctr-proprietor):not(.sctr-faq) > * { width: 100%; box-sizing: border-box; }
-/* Your Proprietor a FAQ jsou krátké: jen obsah s menšími okraji (Adam nechtěl velké barevné plochy) */
-.sctr-proprietor.sctr-section, .sctr-faq.sctr-section { padding-top: clamp(2.5rem, 5vw, 3.75rem); padding-bottom: clamp(2.5rem, 5vw, 3.75rem); }
-.sctr-section h2 { margin-top: 0; margin-bottom: 0.9rem; }
-.sctr-lede { font-size: var(--wp--preset--font-size--large); line-height: 1.55; max-width: 44rem; margin-top: 0; }
-.sctr-hint { font-size: 0.92rem; color: var(--wp--preset--color--muted); }
+.sctr-section { padding-top: clamp(3rem, 6vw, 5rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
+.sctr-section h2 { margin-top: 0; margin-bottom: 0.7rem; }
+.sctr-lede { font-size: var(--wp--preset--font-size--large); line-height: 1.55; max-width: 42rem; margin-top: 0; color: var(--wp--preset--color--muted); }
 
 h1, h2, h3, h4 { text-wrap: balance; }
 p { text-wrap: pretty; }
 
-/* Tlačítka (vlastní odkazy mimo bloky WordPressu) */
+/* Tlačítka mimo bloky WordPressu */
 .sctr-btn {
 	display: inline-block;
 	font-family: var(--wp--preset--font-family--heading);
 	font-weight: 600;
-	font-size: 1.15rem;
+	font-size: 1.1rem;
 	letter-spacing: 0.04em;
 	text-transform: uppercase;
 	text-decoration: none;
 	line-height: 1.2;
-	padding: 0.7em 1.35em;
+	padding: 0.65em 1.2em;
 	border-radius: 3px;
 	border: 2px solid var(--wp--preset--color--rock);
 	background: var(--wp--preset--color--rock);
 	color: #fff;
-	cursor: pointer;
-	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+	white-space: nowrap;
+	transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 .sctr-btn:hover { background: var(--wp--preset--color--rock-dark); border-color: var(--wp--preset--color--rock-dark); color: #fff; }
-.sctr-btn--line { background: transparent; color: var(--wp--preset--color--rock-dark); border-color: currentColor; }
-.sctr-btn--line:hover { background: var(--wp--preset--color--rock-dark); color: #fff; border-color: var(--wp--preset--color--rock-dark); }
+.sctr-btn--small { font-size: 1rem; padding: 0.5em 0.95em; }
 .is-style-outline .wp-block-button__link {
 	background: transparent;
 	color: var(--wp--preset--color--rock-dark);
@@ -75,160 +56,106 @@ p { text-wrap: pretty; }
 }
 .wp-element-button { transition: background-color 0.2s ease, color 0.2s ease; }
 
-/* ---------- Ovládání klávesnicí ---------- */
-:where(a, button, input, select, textarea, summary, .wp-element-button):focus-visible {
+/* Ovládání klávesnicí */
+:where(a, button, summary, .wp-element-button):focus-visible {
 	outline: 3px solid var(--wp--preset--color--rock-dark);
 	outline-offset: 3px;
 	border-radius: 3px;
 }
 .sctr-hero :focus-visible,
-.sctr-now :focus-visible,
-.sctr-know :focus-visible,
 .sctr-footer :focus-visible,
 .sctr-mbar :focus-visible { outline-color: #fff; }
 [tabindex="-1"]:focus { outline: none; }
 
-/* ---------- Sezóny: ukázat jen to, co platí teď ---------- */
+/* Obsah podle sezóny (html[data-sctr-season]) */
 html[data-sctr-season="summer"] .sctr-when-winter,
 html[data-sctr-season="winter"] .sctr-when-summer { display: none !important; }
 
-/* ---------- Textura a vrstevnice ---------- */
-body, .sctr-rides, .sctr-proprietor, .sctr-directions, .sctr-header {
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .14 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-.sctr-now, .sctr-know, .sctr-footer {
-	background-image: url("../images/contours-light.svg");
-	background-size: 800px 600px;
-}
-
 /* ---------- Hlavička ---------- */
-.wp-site-blocks > header.wp-block-template-part {
-	position: sticky;
-	top: 0;
-	z-index: 50;
-}
+.wp-site-blocks > header.wp-block-template-part { position: sticky; top: 0; z-index: 50; }
 .admin-bar .wp-site-blocks > header.wp-block-template-part { top: var(--wp-admin--admin-bar--height, 32px); }
 .sctr-header {
-	position: relative;
 	background-color: var(--wp--preset--color--sand);
-	border-bottom: 1px solid rgba(42, 33, 27, 0.14);
-	padding: 0.65rem clamp(1rem, 4vw, 2.5rem);
+	border-bottom: 1px solid rgba(42, 33, 27, 0.12);
+	padding: 0.6rem clamp(1rem, 4vw, 2.5rem);
 	gap: 1.5rem;
 }
+.sctr-brandbox { gap: 0.1rem; }
 .sctr-brand {
 	font-family: var(--wp--preset--font-family--heading);
 	font-weight: 700;
-	font-size: 1.45rem;
+	font-size: 1.4rem;
 	letter-spacing: 0.03em;
 	text-transform: uppercase;
 	line-height: 1;
 	margin: 0;
 	white-space: nowrap;
 }
-.sctr-brand a {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.5rem;
-	color: var(--wp--preset--color--ink);
-	text-decoration: none;
-}
-/* Podkova (stejná jako ikonka v záložce) jako značka před názvem */
-.sctr-brand a::before {
-	content: "";
-	width: 1.75rem;
-	height: 1.75rem;
-	flex: none;
-	background: url("../images/icon.svg") center / contain no-repeat;
-}
-/* Menu uprostřed hlavičky: název vlevo, menu na středu, tlačítka vpravo.
-   Krajní sloupce jsou aspoň tak široké jako jejich obsah, takže se nic nepřekryje;
-   když je místa dost, je menu přesně uprostřed. */
-@media (min-width: 1000px) {
-	.wp-site-blocks .sctr-header {
-		display: grid;
-		grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
-		align-items: center;
-		column-gap: 1.5rem;
-	}
-	.sctr-header > .sctr-brand { justify-self: start; }
-	.sctr-header > .sctr-nav { justify-self: center; }
-	.sctr-header > .sctr-header__actions { justify-self: end; }
-}
-/* Pod 1000 px je menu jen tlačítko, to patří doprava k ostatním */
-@media (max-width: 999px) {
-	.sctr-header > .sctr-nav { margin-left: auto; }
+.sctr-brand a { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--wp--preset--color--ink); text-decoration: none; }
+/* Podkova (icon.svg) jen jako ikonka v záložce prohlížeče a při sdílení,
+   v hlavičce ne (Adam 4. 12. 2026). */
+.sctr-brand__sub {
+	margin: 0;
+	font-size: 0.86rem;
+	line-height: 1.2;
+	color: var(--wp--preset--color--muted);
+	white-space: nowrap;
 }
 .sctr-nav {
 	font-family: var(--wp--preset--font-family--heading);
 	font-weight: 600;
 	font-size: 1.12rem;
 	letter-spacing: 0.02em;
-	gap: 1.25rem;
+	gap: 1.6rem;
 }
 .sctr-nav a { text-decoration: none; color: var(--wp--preset--color--ink); }
 .sctr-nav a:hover { color: var(--wp--preset--color--rock); }
-.sctr-header__actions { gap: 0.6rem; flex-wrap: nowrap; }
-.sctr-header__actions .wp-block-button__link { padding: 0.5em 0.95em; font-size: 1.02rem; white-space: nowrap; }
-.sctr-header__phone .wp-block-button__link {
-	background: transparent;
+/* Telefon v hlavičce jako obyčejný černý text, stejný jako menu (Adam 4. 12. 2026). */
+.sctr-header__actions .wp-block-button__link {
+	padding: 0;
+	background: none;
+	border: 0;
+	border-radius: 0;
 	color: var(--wp--preset--color--ink);
-	border: 2px solid rgba(42, 33, 27, 0.25);
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 600;
+	font-size: 1.12rem;
+	letter-spacing: 0.02em;
+	text-transform: none;
+	text-decoration: none;
+	box-shadow: none;
+	white-space: nowrap;
 }
-.sctr-header__phone .wp-block-button__link:hover { border-color: var(--wp--preset--color--ink); background: transparent; color: var(--wp--preset--color--ink); }
-
-@media (max-width: 1240px) {
-	.sctr-header__right { gap: 1rem; }
-	.sctr-nav { gap: 0.9rem; font-size: 1.05rem; }
-	.sctr-header .sctr-header__actions .sctr-header__phone { display: none; }
+.sctr-header__actions .wp-block-button__link:hover { background: none; color: var(--wp--preset--color--rock); }
+@media (min-width: 1000px) {
+	.wp-site-blocks .sctr-header {
+		display: grid;
+		grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+		align-items: center;
+	}
+	.sctr-header > .sctr-nav { justify-self: center; }
+	.sctr-header > .sctr-header__actions { justify-self: end; }
 }
-/* Pod 1000 px menu pod tlačítkem (WordPress to sám dělá jen pod 600 px) */
-@media (min-width: 600px) and (max-width: 999px) {
-	.sctr-nav .wp-block-navigation__responsive-container-open:not(.always-shown) { display: flex; }
-	.sctr-nav .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) { display: none; }
-	.sctr-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-close { display: flex; }
-}
-@media (max-width: 999px) {
-	.sctr-nav .wp-block-navigation__responsive-container.is-menu-open {
-		background-color: var(--wp--preset--color--sand);
-		color: var(--wp--preset--color--ink);
-		padding: 1.25rem clamp(1rem, 4vw, 2.5rem) 2rem;
-		--navigation-layout-justification-setting: flex-start;
-		--navigation-layout-justify: flex-start;
-	}
-	.sctr-nav .is-menu-open .wp-block-navigation__container,
-	.sctr-nav .is-menu-open .wp-block-navigation-item { align-items: flex-start !important; }
-	.sctr-nav .is-menu-open .wp-block-navigation__responsive-container-content {
-		padding-top: 4rem;
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-	}
-	.sctr-nav .is-menu-open .wp-block-navigation__container {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 0.9rem;
-	}
-	.sctr-nav .is-menu-open .wp-block-navigation-item__content {
-		font-size: 2rem;
-		text-transform: uppercase;
-		color: var(--wp--preset--color--ink);
-	}
-	.sctr-nav .is-menu-open .wp-block-navigation__responsive-container-close { top: 1.25rem; right: clamp(1rem, 4vw, 2.5rem); }
-}
-/* Na mobilu volá a rezervuje spodní lišta, hlavička je jen název a menu */
+/* Užší obrazovka: menu pryč (stránka je krátká), zůstane název a telefon.
+   Na mobilu je telefon ve spodní liště, v hlavičce jen název. */
+@media (max-width: 999px) { .sctr-header .sctr-nav { display: none; } }
 @media (max-width: 781px) {
 	.sctr-header .wp-block-buttons.sctr-header__actions { display: none; }
 	.sctr-brand { font-size: 1.2rem; }
-	.sctr-brand a::before { width: 1.5rem; height: 1.5rem; }
+	.sctr-brand__sub { font-size: 0.8rem; }
 }
 
-/* ---------- Úvod (hero) ---------- */
-.sctr-hero.wp-block-cover {
-	padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem) clamp(2rem, 5vw, 3.25rem);
-}
+/* ---------- Úvod ---------- */
+.sctr-hero.wp-block-cover { padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem) clamp(2rem, 5vw, 3.5rem); }
+/* Výšku dává scroll.js (--sctr-hero-h): po otevření je pod úvodem vidět jen
+   nadpis „Rides & prices“. Bez JS zůstane 72vh z bloku. */
+.sctr-hero.wp-block-cover[style] { min-height: max(22rem, var(--sctr-hero-h, 72vh)) !important; }
 .sctr-hero .wp-block-cover__inner-container { width: 100%; color: #fff; }
-/* Nadpis přes celou šířku na jeden řádek (přání Patty) */
+.sctr-hero .wp-block-cover__background.has-background-dim {
+	background: linear-gradient(180deg, rgba(34, 30, 27, 0) 30%, rgba(34, 30, 27, 0.72) 100%) !important;
+	opacity: 1 !important;
+}
+/* Název přes celou šířku na jeden řádek (přání Patty) */
 .sctr-hero .sctr-title {
 	color: #fff;
 	text-transform: uppercase;
@@ -238,607 +165,257 @@ body, .sctr-rides, .sctr-proprietor, .sctr-directions, .sctr-header {
 	white-space: nowrap;
 	max-width: none;
 	margin: 0;
-	text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+	text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 .sctr-hero__lede {
-	font-size: clamp(1.1rem, 1.55vw, 1.35rem);
-	max-width: 40rem;
+	font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+	max-width: 38rem;
 	margin: 1rem 0 0;
-	text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+	text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
-.sctr-hero__buttons { margin-top: 1.4rem; gap: 0.75rem; }
-.sctr-hero .is-style-outline .wp-block-button__link { color: #fff; border-color: rgba(255, 255, 255, 0.9); }
-.sctr-hero .is-style-outline .wp-block-button__link:hover { background: rgba(255, 255, 255, 0.15); }
-/* Úvod na telefonu na výšku (≤600 px): fotka na skoro celou obrazovku jako
-   na počítači, dole jen název a věta. Bez tlačítek (Call a Request a ride jsou
-   na mobilu pořád ve spodní liště) a místo šedého ztmavení celé fotky jen
-   jemný přechod do tmava dole, ať má krajina živé barvy. Adam vybral
-   ze tří variant (3. 12. 2026). */
-@media (max-width: 600px) {
-	.sctr-hero .sctr-hero__buttons { display: none; }
-	.sctr-hero.wp-block-cover .wp-block-cover__background.has-background-dim {
-		background: linear-gradient(180deg, rgba(34, 30, 27, 0) 40%, rgba(34, 30, 27, 0.75) 100%) !important;
-		opacity: 1 !important;
-	}
-	.sctr-hero.wp-block-cover { padding-bottom: 2.75rem; }
-}
-
-/* ---------- Kde teď jezdíme (pruh pod úvodem) ---------- */
-.sctr-now {
-	background-color: var(--wp--preset--color--lava);
-	color: #EDE6DA;
-	padding: 1.15rem 0;
-}
-.sctr-now__inner {
+.sctr-hero__facts {
+	list-style: none;
+	padding: 0;
+	margin: 1rem 0 0;
 	display: flex;
 	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.6rem 2rem;
-}
-.sctr-now__item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1.4rem; }
-.sctr-now__item p { margin: 0; }
-.sctr-now__label {
+	gap: 0.3rem 1.4rem;
 	font-family: var(--wp--preset--font-family--heading);
 	font-weight: 600;
-	font-size: 1.05rem;
-	letter-spacing: 0.05em;
+	font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+	letter-spacing: 0.04em;
 	text-transform: uppercase;
-	color: #B8C9A0;
+	text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
-.sctr-now__place { font-size: 1.05rem; color: #fff; }
-.sctr-now__place strong { font-family: var(--wp--preset--font-family--heading); font-size: 1.35rem; letter-spacing: 0.01em; }
-.sctr-now__meta { font-size: 0.95rem; }
-.sctr-now__links { margin: 0; display: flex; gap: 1.25rem; }
-.sctr-now__links a {
+.sctr-hero__facts li { margin: 0; }
+.sctr-hero__buttons { margin-top: 1.5rem; gap: 0.75rem; }
+.sctr-hero .is-style-outline .wp-block-button__link { color: #fff; border-color: rgba(255, 255, 255, 0.9); }
+.sctr-hero .is-style-outline .wp-block-button__link:hover { background: rgba(255, 255, 255, 0.15); }
+/* Telefon na výšku: bez tlačítek (volá se ze spodní lišty), fakta pod sebou */
+@media (max-width: 600px) {
+	.sctr-hero .sctr-hero__buttons { display: none; }
+	.sctr-hero.wp-block-cover { padding-bottom: 2.5rem; }
+	.sctr-hero__facts { flex-direction: column; font-size: 1rem; }
+}
+
+/* ---------- Jízdy a ceny ---------- */
+.sctr-rides { background: var(--wp--preset--color--sand); }
+.sctr-tabs {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.75rem;
+	margin: 1.8rem 0 1.6rem;
+}
+.sctr-tab {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.2rem;
+	padding: 1rem 1.25rem 1.05rem;
+	border: 2px solid rgba(42, 33, 27, 0.18);
+	border-radius: 6px;
+	background: #fff;
+	color: var(--wp--preset--color--ink);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.sctr-tab:hover { border-color: var(--wp--preset--color--rock); }
+/* Vybraná sezóna: plná pískovcová (oranžová) a šipka dolů k jízdám.
+   (Zkouška 4. 12. 2026, předtím šalvějová zelená sage-dark.) */
+.sctr-tab[aria-selected="true"] {
+	background: var(--wp--preset--color--rock);
+	border-color: var(--wp--preset--color--rock);
 	color: #fff;
+}
+.sctr-tab[aria-selected="true"]::after {
+	content: "";
+	position: absolute;
+	left: 1.6rem;
+	bottom: -0.6rem;
+	width: 1.1rem;
+	height: 1.1rem;
+	background: var(--wp--preset--color--rock);
+	transform: rotate(45deg);
+	border-radius: 0 0 3px 0;
+}
+.sctr-tab__season {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 600;
+	font-size: 0.9rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--rock-dark);
+}
+.sctr-tab__name { font-family: var(--wp--preset--font-family--heading); font-weight: 700; font-size: 1.55rem; line-height: 1.1; letter-spacing: 0.01em; }
+.sctr-tab__months { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 1rem; color: var(--wp--preset--color--muted); }
+.sctr-tab[aria-selected="true"] .sctr-tab__season { color: #F6DCCB; }
+.sctr-tab[aria-selected="true"] .sctr-tab__months { color: #FBEDE4; }
+/* „Now“ na vybrané kartě bílý, na bílé kartě pískovcový */
+.sctr-tab[aria-selected="true"] .sctr-tab__now { background: #fff; color: var(--wp--preset--color--rock-dark); }
+.sctr-tab__now {
+	padding: 0.1rem 0.5rem;
+	border-radius: 3px;
+	background: var(--wp--preset--color--rock);
+	color: #fff;
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 600;
+	font-size: 0.82rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+@media (max-width: 600px) {
+	.sctr-tabs { gap: 0.5rem; }
+	.sctr-tab { padding: 0.75rem 0.8rem 0.8rem; }
+	.sctr-tab__season { font-size: 0.8rem; }
+	.sctr-tab__name { font-size: 1.15rem; }
+	.sctr-tab__months { gap: 0.3rem; font-size: 0.85rem; }
+	.sctr-tab[aria-selected="true"]::after { left: 1rem; }
+}
+
+/* Panel sezóny: ukázaný jen ten vybraný (data-sctr-tab na sekci) */
+.sctr-rides[data-sctr-tab="summer"] [data-sctr-panel="winter"],
+.sctr-rides[data-sctr-tab="winter"] [data-sctr-panel="summer"] { display: none; }
+
+.sctr-where { margin-bottom: 1.4rem; max-width: 46rem; }
+.sctr-where p { margin: 0 0 0.3rem; }
+.sctr-where__directions { margin-top: 0.5rem; }
+.sctr-where__directions summary {
+	cursor: pointer;
 	font-family: var(--wp--preset--font-family--heading);
 	font-weight: 600;
 	font-size: 1.05rem;
 	letter-spacing: 0.04em;
 	text-transform: uppercase;
-	text-underline-offset: 0.25em;
+	color: var(--wp--preset--color--rock-dark);
 }
-.sctr-now__dot {
-	display: inline-block;
-	width: 0.6rem;
-	height: 0.6rem;
-	border-radius: 50%;
-	background: #8FBF6A;
-	margin-right: 0.5rem;
-	vertical-align: 0.05em;
-	box-shadow: 0 0 0 0 rgba(143, 191, 106, 0.55);
-}
-@media (prefers-reduced-motion: no-preference) {
-	.sctr-now__dot { animation: sctr-pulse 2.4s ease-out infinite; }
-}
-@keyframes sctr-pulse {
-	0% { box-shadow: 0 0 0 0 rgba(143, 191, 106, 0.55); }
-	70%, 100% { box-shadow: 0 0 0 0.55rem rgba(143, 191, 106, 0); }
-}
+.sctr-where__directions ol { margin: 0.6rem 0 0.4rem; padding-left: 1.3rem; }
+.sctr-where__directions li { margin-bottom: 0.35rem; }
 
-/* ---------- Intro ---------- */
-.sctr-intro__cols { gap: clamp(2rem, 5vw, 5rem); }
-.sctr-facts { list-style: none; padding: 0; margin: 0.4rem 0 0; }
-.sctr-facts li {
-	margin: 0;
-	padding: 0.8rem 0;
-	border-top: 1px solid rgba(42, 33, 27, 0.14);
-	color: var(--wp--preset--color--muted);
-}
-.sctr-facts li:first-child { border-top: 0; padding-top: 0; }
-.sctr-facts strong {
-	display: block;
-	font-family: var(--wp--preset--font-family--heading);
-	font-size: 1.5rem;
-	line-height: 1.15;
-	color: var(--wp--preset--color--sage-dark);
-}
-
-/* ---------- Projížďky ---------- */
-.sctr-rides { background-color: var(--wp--preset--color--sand-2); }
 .sctr-rides__grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-	gap: clamp(1.75rem, 3vw, 2.75rem);
-	margin-top: 1.5rem;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+	gap: clamp(1rem, 2.2vw, 1.6rem);
 }
-.sctr-ride { display: flex; flex-direction: column; }
-.sctr-ride__photo { margin: 0 0 0.85rem; }
-.sctr-ride__photo img {
-	display: block;
-	width: 100%;
-	height: auto;
-	aspect-ratio: 2 / 1;
-	object-fit: cover;
-	border-radius: 3px;
-}
-.sctr-ride__title { font-size: 2.1rem; margin: 0 0 0.35rem; }
-.sctr-ride__facts {
+.sctr-ride {
 	display: flex;
-	justify-content: space-between;
-	align-items: baseline;
-	gap: 1rem;
-	margin: 0 0 0.9rem;
-	padding-bottom: 0.75rem;
-	border-bottom: 2px solid rgba(42, 33, 27, 0.16);
+	flex-direction: column;
+	background: #fff;
+	border: 1px solid rgba(42, 33, 27, 0.1);
+	border-radius: 6px;
+	overflow: hidden;
 }
-.sctr-ride__trail { color: var(--wp--preset--color--sage-dark); font-weight: 600; }
-.sctr-ride__price { white-space: nowrap; color: var(--wp--preset--color--muted); font-size: 0.95rem; }
+.sctr-ride__photo { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; }
+.sctr-ride__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sctr-ride__body { display: flex; flex-direction: column; flex: 1; padding: 1.1rem 1.2rem 1.2rem; }
+.sctr-ride__title { margin: 0; font-size: 1.55rem; }
+.sctr-ride__trail { margin: 0.15rem 0 0.6rem; color: var(--wp--preset--color--muted); font-size: 0.95rem; }
+.sctr-ride__desc { margin: 0 0 1rem; }
+.sctr-ride__foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	margin: auto 0 0;
+	padding-top: 0.9rem;
+	border-top: 1px solid rgba(42, 33, 27, 0.1);
+}
+.sctr-ride__price { font-size: 0.95rem; color: var(--wp--preset--color--muted); }
 .sctr-ride__price strong {
 	font-family: var(--wp--preset--font-family--heading);
-	font-size: 2rem;
-	color: var(--wp--preset--color--rock-dark);
-	margin-right: 0.15rem;
+	font-size: 1.9rem;
+	font-weight: 700;
+	color: var(--wp--preset--color--ink);
+	margin-right: 0.2rem;
 }
-.sctr-ride__desc { margin-bottom: 1rem; }
-.sctr-ride__season { margin: 0; font-size: 0.93rem; color: var(--wp--preset--color--muted); }
-.sctr-ride__where {
-	display: block;
-	font-family: var(--wp--preset--font-family--heading);
-	font-weight: 600;
-	font-size: 1rem;
-	letter-spacing: 0.03em;
-	text-transform: uppercase;
-	color: var(--wp--preset--color--muted);
-}
-/* Ukazuje se jen popis pro sezónu, která právě platí */
-.sctr-ride__season { font-size: 1rem; color: var(--wp--preset--color--ink); }
-.sctr-ride__season .sctr-ride__where { color: var(--wp--preset--color--sage-dark); }
-.sctr-ride__cta { margin: auto 0 0; }
-.sctr-rides__note { margin: clamp(1.5rem, 3vw, 2rem) 0 0; max-width: 56rem; }
+.sctr-rides__note { margin: 1.4rem 0 0; max-width: 46rem; color: var(--wp--preset--color--muted); }
+.sctr-rides__note strong { color: var(--wp--preset--color--ink); }
 
-/* ---------- Good to Know ---------- */
-.sctr-know { background-color: var(--wp--preset--color--sage-dark); color: #EAE6DC; }
+/* ---------- Good to know: šalvějová zelená s vrstevnicemi (jako dřív) ---------- */
+.sctr-know {
+	background-color: var(--wp--preset--color--sage-dark);
+	background-image: url("../images/contours-light.svg");
+	background-size: 800px 600px;
+	color: #EAE6DC;
+}
 .sctr-know h2 { color: #fff; }
 .sctr-know a { color: #fff; }
+.sctr-know :focus-visible { outline-color: #fff; }
 .sctr-know__list {
 	list-style: none;
 	padding: 0;
 	margin: 1.2rem 0 0;
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
 	gap: 1.6rem 2.5rem;
 }
 .sctr-know__list li { margin: 0; padding-top: 0.9rem; border-top: 1px solid rgba(255, 255, 255, 0.3); }
 .sctr-know__list strong {
 	display: block;
+	margin-bottom: 0.2rem;
 	font-family: var(--wp--preset--font-family--heading);
 	font-size: 1.45rem;
 	letter-spacing: 0.01em;
 	color: #fff;
-	margin-bottom: 0.2rem;
 }
 
-/* ---------- Kde jezdíme (obě místa) ---------- */
-.sctr-places__head {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-	gap: 1.5rem clamp(2rem, 5vw, 4.5rem);
-	align-items: end;
-}
-.sctr-places__head .sctr-lede { margin-bottom: 0; }
-@media (max-width: 900px) { .sctr-places__head { grid-template-columns: 1fr; } }
-
-/* Roční kalendář: kdy se jezdí kde */
-.sctr-year { padding-bottom: 0.2rem; }
-.sctr-year__runs, .sctr-year__months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; }
-.sctr-year__run {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	min-height: 2.4rem;
-	padding: 0 0.4rem;
-	border-radius: 3px;
-	color: #fff;
-	font-family: var(--wp--preset--font-family--heading);
-	font-weight: 600;
-	font-size: 1rem;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
-	text-align: center;
-	line-height: 1.05;
-	overflow: hidden;
-}
-@media (max-width: 600px) { .sctr-year__run { font-size: 0.85rem; padding: 0.3rem 0.2rem; } .sctr-year__m { font-size: 0.8rem; } }
-.sctr-year__run--summer { background: var(--wp--preset--color--rock); }
-.sctr-year__run--winter { background: var(--wp--preset--color--sage-dark); }
-.sctr-year__months { margin-top: 0.35rem; }
-.sctr-year__m {
-	text-align: center;
-	font-family: var(--wp--preset--font-family--heading);
-	font-size: 0.95rem;
-	color: var(--wp--preset--color--muted);
-	border-radius: 999px;
-	padding: 0.05rem 0;
-}
-.sctr-year__m.is-now { background: var(--wp--preset--color--ink); color: #fff; font-weight: 700; }
-
-.sctr-places__grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
-	gap: clamp(1.25rem, 2.5vw, 2rem);
-	margin-top: clamp(1.5rem, 3vw, 2.25rem);
-}
-.sctr-place {
-	display: flex;
-	flex-direction: column;
-	border-radius: 4px;
-	background: #fff;
-	border: 1px solid rgba(42, 33, 27, 0.12);
-	overflow: hidden;
-}
-html[data-sctr-season="summer"] .sctr-place--summer,
-html[data-sctr-season="winter"] .sctr-place--winter { order: -1; box-shadow: inset 0 0 0 2px var(--wp--preset--color--sage-dark); }
-
-/* Fotka s názvem místa přímo v ní */
-.sctr-place__top { position: relative; aspect-ratio: 2 / 1; min-height: 15.5rem; overflow: hidden; background: var(--wp--preset--color--lava); }
-.sctr-place__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.sctr-place__top::after {
-	content: "";
-	position: absolute;
-	inset: 0;
-	background: linear-gradient(180deg, rgba(34, 30, 27, 0) 35%, rgba(34, 30, 27, 0.82) 100%);
-}
-.sctr-place__title { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 1rem 1.3rem 1.05rem; color: #fff; }
-.sctr-place__title > * { margin: 0; }
-.sctr-place__title h3 { color: #fff; font-size: clamp(1.8rem, 2.6vw, 2.3rem); line-height: 1; margin: 0.1rem 0 0.2rem; }
-.sctr-place__months {
-	font-family: var(--wp--preset--font-family--heading);
-	font-weight: 600;
-	font-size: 1.05rem;
-	letter-spacing: 0.05em;
-	text-transform: uppercase;
-	color: #F3D9C5;
-}
-.sctr-place__brand { font-style: italic; color: #EDE6DA; font-size: 0.98rem; }
-.sctr-place__now {
-	display: inline-flex;
-	align-items: center;
-	margin: 0 0 0.6rem;
-	padding: 0.25rem 0.75rem 0.25rem 0.6rem;
-	border-radius: 999px;
-	background: var(--wp--preset--color--sage-dark);
-	color: #fff;
-	font-family: var(--wp--preset--font-family--heading);
-	font-weight: 600;
-	font-size: 1rem;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
-}
-
-.sctr-place__top .sctr-place__now { position: absolute; top: 0.9rem; left: 1rem; z-index: 1; margin: 0; }
-.sctr-place__body { padding: 1.1rem 1.3rem 1.25rem; display: flex; flex-direction: column; flex: 1; }
-.sctr-place__facts {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 0.6rem 1.25rem;
-	margin: 0 0 0.9rem;
-}
-.sctr-place__facts > div { padding-top: 0.45rem; border-top: 1px solid rgba(42, 33, 27, 0.14); }
-.sctr-place__facts .sctr-place__times { grid-column: 1 / -1; }
-.sctr-place__facts dt {
-	font-family: var(--wp--preset--font-family--heading);
-	font-weight: 600;
-	font-size: 0.98rem;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
-	color: var(--wp--preset--color--sage-dark);
-}
-.sctr-place__facts dd { margin: 0; font-size: 0.97rem; line-height: 1.5; }
-.sctr-place__about { margin: 0 0 1rem; font-size: 0.97rem; line-height: 1.6; color: var(--wp--preset--color--muted); }
-.sctr-place__links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.4rem; margin: auto 0 0; }
-.sctr-place__links a {
-	font-family: var(--wp--preset--font-family--heading);
-	font-weight: 600;
-	font-size: 1.05rem;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
-	text-underline-offset: 0.25em;
-}
-.sctr-place__links .sctr-place__book { margin-left: auto; }
-/* Na úzkém displeji odkazy pod sebou, zarovnané vlevo. */
-@media (max-width: 600px) {
-	.sctr-place__links { flex-direction: column; align-items: flex-start; gap: 0.7rem; }
-	.sctr-place__links .sctr-place__book { margin-left: 0; }
-}
-
-/* ---------- Majitelka ---------- */
-.sctr-proprietor { background-color: var(--wp--preset--color--sand-2); }
-.sctr-proprietor__cols { gap: clamp(2rem, 5vw, 5rem); }
-.sctr-logo { margin: 0 auto; max-width: 260px; }
+/* ---------- Your Proprietor ---------- */
+.sctr-proprietor { background: var(--wp--preset--color--sand); }
+.sctr-proprietor__cols { gap: clamp(1.5rem, 4vw, 3.5rem); }
+.sctr-proprietor .sctr-lede { color: var(--wp--preset--color--ink); }
+.sctr-logo { margin: 0 auto; max-width: 240px; }
 .sctr-logo img { mix-blend-mode: multiply; width: 100%; height: auto; }
-.sctr-press { color: var(--wp--preset--color--muted); }
-
-/* ---------- Časté otázky ---------- */
-.sctr-faq__list {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
-	gap: 0 3rem;
-	margin-top: 1.5rem;
-}
-.sctr-faq .wp-block-details {
-	border-top: 1px solid rgba(42, 33, 27, 0.18);
-	padding: 0.9rem 0;
-	margin: 0;
-}
-.sctr-faq .wp-block-details summary {
-	font-family: var(--wp--preset--font-family--heading);
-	font-weight: 600;
-	font-size: 1.35rem;
-	line-height: 1.2;
-	cursor: pointer;
-	list-style: none;
-	display: flex;
-	justify-content: space-between;
-	gap: 1rem;
-}
-.sctr-faq .wp-block-details summary::-webkit-details-marker { display: none; }
-.sctr-faq .wp-block-details summary::after {
-	content: "+";
-	flex: none;
-	font-size: 1.6rem;
-	line-height: 0.9;
-	color: var(--wp--preset--color--rock-dark);
-}
-.sctr-faq .wp-block-details[open] summary::after { content: "−"; }
-.sctr-faq .wp-block-details > p { margin: 0.6rem 0 0.2rem; }
-
-/* ---------- Cesta ---------- */
-.sctr-directions { background-color: var(--wp--preset--color--sand-2); }
-.sctr-directions__grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
-	gap: clamp(2rem, 4vw, 3.5rem);
-	margin-top: 1.5rem;
-}
-html[data-sctr-season="summer"] .sctr-route--summer,
-html[data-sctr-season="winter"] .sctr-route--winter { order: -1; }
-.sctr-route h3 { font-size: 2.1rem; margin: 0 0 0.25rem; }
-.sctr-route__meta { margin: 0 0 1rem; color: var(--wp--preset--color--muted); }
-.sctr-route__meta strong {
-	font-family: var(--wp--preset--font-family--heading);
-	font-weight: 600;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
-	color: var(--wp--preset--color--rock-dark);
-}
-.sctr-route__photo { margin: 0 0 1rem; }
-.sctr-route__photo img { display: block; width: 100%; height: auto; border-radius: 3px; }
-.sctr-route__photo figcaption { font-size: 0.9rem; font-style: italic; color: var(--wp--preset--color--muted); margin-top: 0.4rem; }
-.sctr-steps { padding-left: 1.4rem; margin: 0 0 1.2rem; }
-.sctr-steps li { margin-bottom: 0.45rem; padding-left: 0.3rem; line-height: 1.6; }
-.sctr-steps li::marker {
-	font-family: var(--wp--preset--font-family--heading);
-	font-weight: 700;
-	color: var(--wp--preset--color--sage-dark);
-}
-
-/* ---------- Stránka „Request a ride“ ---------- */
-.sctr-page { padding-top: clamp(2.5rem, 6vw, 4.5rem); padding-bottom: 0; --wp--style--global--content-size: 860px; }
-.sctr-page .sctr-lede { max-width: var(--wp--style--global--content-size); }
-.sctr-page .sctr-wrap { padding-inline: 0; max-width: var(--wp--style--global--content-size); }
-.sctr-page > .wp-block-post-title { font-size: clamp(2.6rem, 6vw, 4.4rem); margin-bottom: 0.4rem; }
-.sctr-booking { padding-top: clamp(1.5rem, 4vw, 2.5rem); }
-.sctr-booking__wrap { max-width: 860px; }
-.sctr-notice { border-radius: 4px; padding: 1.2rem 1.4rem; margin-bottom: 2rem; }
-.sctr-notice h2 { font-size: 2rem; margin-bottom: 0.3rem; }
-.sctr-notice p { margin: 0; }
-.sctr-notice--ok { background: var(--wp--preset--color--sage-dark); color: #F3EEE4; }
-.sctr-notice--ok h2, .sctr-notice--ok a { color: #fff; }
-.sctr-notice--error { border: 2px solid var(--wp--preset--color--rock-dark); background: #fff; }
-
-.sctr-form { display: grid; gap: 1.75rem; }
-/* Skript schovává řádky jezdců navíc a časy pro druhou sezónu atributem hidden;
-   vlastní display (grid/flex) by ho jinak přebil a ukazovalo by se všech 6 řádků. */
-.sctr-form [hidden] { display: none !important; }
-.sctr-step {
-	border: 0;
-	border-top: 2px solid rgba(42, 33, 27, 0.18);
-	margin: 0;
-	padding: 1.1rem 0 0;
-	min-width: 0;
-}
-.sctr-step legend {
-	display: flex;
-	align-items: center;
-	gap: 0.6rem;
-	padding: 0 0.6rem 0 0;
-	font-family: var(--wp--preset--font-family--heading);
-	font-weight: 700;
-	font-size: 1.9rem;
-	line-height: 1;
-}
-.sctr-step__n {
-	display: inline-grid;
-	place-items: center;
-	width: 2.2rem;
-	height: 2.2rem;
-	border-radius: 50%;
-	background: var(--wp--preset--color--sage-dark);
-	color: #fff;
-	font-size: 1.3rem;
-}
-.sctr-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.75rem; margin-top: 0.9rem; }
-.sctr-choices--times { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
-.sctr-choice {
-	position: relative;
-	display: flex;
-	flex-direction: column;
-	gap: 0.15rem;
-	padding: 0.85rem 1rem 0.85rem 2.6rem;
-	border: 2px solid rgba(42, 33, 27, 0.2);
-	border-radius: 4px;
-	background: #fff;
-	cursor: pointer;
-}
-.sctr-choice input { position: absolute; left: 0.95rem; top: 1.05rem; margin: 0; accent-color: var(--wp--preset--color--rock-dark); width: 1.05rem; height: 1.05rem; }
-.sctr-choice--small { padding-top: 0.6rem; padding-bottom: 0.6rem; }
-.sctr-choice--small input { top: 0.8rem; }
-.sctr-choice:has(input:checked) { border-color: var(--wp--preset--color--rock-dark); box-shadow: inset 0 0 0 1px var(--wp--preset--color--rock-dark); }
-.sctr-choice:has(input:disabled) { opacity: 0.45; cursor: not-allowed; }
-.sctr-choice__title { font-family: var(--wp--preset--font-family--heading); font-weight: 700; font-size: 1.3rem; line-height: 1.1; }
-.sctr-choice__meta { font-size: 0.92rem; color: var(--wp--preset--color--muted); }
-.sctr-choice__price { font-weight: 600; color: var(--wp--preset--color--rock-dark); }
-
-.sctr-field { margin: 0.9rem 0 0; display: flex; flex-direction: column; gap: 0.3rem; }
-.sctr-field label, .sctr-field__label, .sctr-times__label {
-	font-family: var(--wp--preset--font-family--heading);
-	font-weight: 600;
-	font-size: 1.1rem;
-	letter-spacing: 0.02em;
-}
-.sctr-times__label { margin: 1.1rem 0 0; }
-.sctr-times__season { font-family: var(--wp--preset--font-family--body); font-weight: 400; font-size: 0.9rem; color: var(--wp--preset--color--muted); }
-.sctr-optional { font-family: var(--wp--preset--font-family--body); font-weight: 400; font-size: 0.88rem; color: var(--wp--preset--color--muted); }
-.sctr-form input[type="text"],
-.sctr-form input[type="tel"],
-.sctr-form input[type="email"],
-.sctr-form input[type="number"],
-.sctr-form input[type="date"],
-.sctr-form select,
-.sctr-form textarea {
-	font: inherit;
-	font-size: 1rem;
-	padding: 0.6rem 0.7rem;
-	border: 2px solid rgba(42, 33, 27, 0.25);
-	border-radius: 4px;
-	background: #fff;
-	color: var(--wp--preset--color--ink);
-	max-width: 100%;
-	box-sizing: border-box;
-}
-.sctr-form input[type="date"] { max-width: 15rem; }
-.sctr-field--inline { flex-direction: row; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
-.sctr-where { margin: 0.6rem 0 0; font-weight: 600; color: var(--wp--preset--color--sage-dark); }
-.sctr-where:empty { display: none; }
-.sctr-riders { display: grid; gap: 0.6rem; margin-top: 0.9rem; }
-.sctr-rider {
-	display: grid;
-	grid-template-columns: 5rem 7rem 1fr 9rem;
-	align-items: end;
-	gap: 0.4rem 1rem;
-	padding: 0.7rem 0.9rem 0.9rem;
-	border: 2px solid rgba(42, 33, 27, 0.14);
-	border-radius: 4px;
-	background: rgba(255, 255, 255, 0.5);
-}
-.sctr-rider .sctr-field { margin: 0; }
-.sctr-rider input[type="number"] { width: 100%; }
-.sctr-rider__n { margin: 0 0 0.55rem; font-family: var(--wp--preset--font-family--heading); font-weight: 700; font-size: 1.25rem; }
-.sctr-field--height { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.4rem; }
-.sctr-field--height .sctr-field__label { flex-basis: 100%; }
-.sctr-rider__msg { grid-column: 1 / -1; margin: 0; font-weight: 600; color: var(--wp--preset--color--rock-dark); }
-.sctr-rider__msg:empty { display: none; }
-.sctr-rider.is-bad { border-color: var(--wp--preset--color--rock-dark); }
-@media (max-width: 700px) {
-	.sctr-rider { grid-template-columns: 1fr 1fr; }
-	.sctr-rider__n { grid-column: 1 / -1; }
-	.sctr-rider > .sctr-field:nth-of-type(2) { order: 1; }          /* věk */
-	.sctr-rider > .sctr-field:nth-of-type(4) { order: 2; }          /* váha */
-	.sctr-field--height { grid-column: 1 / -1; order: 3; }
-	.sctr-rider__msg { order: 4; }
-}
-.sctr-contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 1.2rem; }
-.sctr-field--wide { grid-column: 1 / -1; }
-.sctr-summary {
-	display: grid;
-	grid-template-columns: 1fr auto;
-	gap: 0.3rem 1.5rem;
-	padding: 1.1rem 1.3rem;
-	border-radius: 4px;
-	background: var(--wp--preset--color--lava);
-	color: #EDE6DA;
-}
-.sctr-summary[hidden] { display: none; }
-.sctr-summary p { margin: 0; }
-.sctr-summary__what strong { color: #fff; font-family: var(--wp--preset--font-family--heading); font-size: 1.35rem; }
-.sctr-summary__price { text-align: right; font-family: var(--wp--preset--font-family--heading); }
-.sctr-summary__price span { display: block; letter-spacing: 0.05em; text-transform: uppercase; color: #B8C9A0; }
-.sctr-summary__price strong { font-size: 2.6rem; color: #fff; line-height: 1; }
-.sctr-summary__note { grid-column: 1 / -1; font-size: 0.88rem; color: #C9C0B3; }
-.sctr-check { display: flex; gap: 0.7rem; align-items: flex-start; cursor: pointer; }
-.sctr-check input { margin-top: 0.35rem; width: 1.1rem; height: 1.1rem; accent-color: var(--wp--preset--color--rock-dark); flex: none; }
-.sctr-form__errors:empty { display: none; }
-.sctr-form__errors {
-	border: 2px solid var(--wp--preset--color--rock-dark);
-	border-radius: 4px;
-	background: #fff;
-	padding: 0.9rem 1.2rem;
-}
-.sctr-form__errors.is-info { border-color: var(--wp--preset--color--sage-dark); }
-.sctr-form__errors p, .sctr-form__errors ul { margin: 0; }
-.sctr-form__errors ul { padding-left: 1.2rem; margin-top: 0.3rem; }
-.sctr-form__send { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; margin: 0; }
-.sctr-form__send .sctr-btn { font-size: 1.3rem; }
-.sctr-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* ---------- Patička ---------- */
 .sctr-footer {
-	background-color: var(--wp--preset--color--sage-deep);
-	color: #DCD8CC;
-	padding-top: clamp(3rem, 7vw, 5rem);
-	padding-bottom: 2rem;
-	font-size: 0.98rem;
+	background: var(--wp--preset--color--lava);
+	color: #EDE6DA;
+	padding: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem) 1.5rem;
 }
 .sctr-footer a { color: #fff; }
-.sctr-footer__call { gap: 1.5rem; margin-bottom: 3rem; }
-.sctr-footer__call p { margin: 0 0 0.3rem; font-size: 1.1rem; }
+.sctr-footer__call { gap: 0.5rem 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
 .sctr-footer__call h2 { color: #fff; margin: 0; }
-.sctr-footer__phone {
-	font-family: var(--wp--preset--font-family--heading);
-	font-weight: 700;
-	font-size: clamp(2.6rem, 6.5vw, 4.6rem) !important;
-	line-height: 1;
-	margin: 0 !important;
-}
+.sctr-footer__phone { margin: 0; font-family: var(--wp--preset--font-family--heading); font-weight: 700; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1; }
 .sctr-footer__phone a { text-decoration: none; }
-.sctr-footer__phone a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
-@media (min-width: 782px) { .sctr-footer__phone { text-align: right; } }
-.sctr-footer__cols { border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 2rem; }
-.sctr-footer__name {
-	font-family: var(--wp--preset--font-family--heading);
-	font-size: 1.6rem;
-	font-weight: 700;
-	letter-spacing: 0.03em;
-	text-transform: uppercase;
-	color: #fff;
-	margin-bottom: 0.4rem;
-}
-.sctr-footer__copy { margin-top: 2rem; font-size: 0.88rem; color: #BDB8AA; }
+.sctr-footer__cols { margin-top: 1.5rem; gap: 1.5rem; font-size: 0.98rem; }
+.sctr-footer__cols p { margin: 0 0 0.4rem; }
+.sctr-footer__name { font-family: var(--wp--preset--font-family--heading); font-weight: 700; font-size: 1.15rem; color: #fff; letter-spacing: 0.02em; }
+.sctr-footer__copy { margin: 1.5rem 0 0; font-size: 0.85rem; color: rgba(237, 230, 218, 0.7); }
 
-/* ---------- Spodní lišta na mobilu ---------- */
+/* ---------- Spodní lišta na mobilu: Call to book ---------- */
 .sctr-mbar { display: none; }
 @media (max-width: 781px) {
-	body { padding-bottom: 4.6rem; }
+	body { padding-bottom: 4.4rem; }
 	.sctr-mbar {
 		position: fixed;
 		left: 0;
 		right: 0;
 		bottom: 0;
 		z-index: 60;
-		display: flex;
-		align-items: center;
-		gap: 0.6rem;
+		display: block;
 		padding: 0.55rem 0.75rem calc(0.55rem + env(safe-area-inset-bottom));
 		background: var(--wp--preset--color--lava);
-		color: #EDE6DA;
 		box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.08);
 	}
-	.sctr-mbar__status { flex: 1; min-width: 0; margin: 0; font-size: 0.82rem; line-height: 1.25; }
-	.sctr-mbar__status strong { display: block; color: #fff; font-family: var(--wp--preset--font-family--heading); font-size: 1.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 	.sctr-mbar__call {
-		display: grid;
-		place-items: center;
-		width: 2.9rem;
-		height: 2.9rem;
-		flex: none;
-		border-radius: 50%;
-		border: 2px solid rgba(255, 255, 255, 0.55);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.55rem;
+		min-height: 3rem;
+		border-radius: 3px;
+		background: var(--wp--preset--color--rock);
 		color: #fff;
+		text-decoration: none;
+		font-family: var(--wp--preset--font-family--heading);
+		font-weight: 600;
+		font-size: 1.2rem;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
 	}
-	.sctr-mbar__call svg { width: 1.25rem; height: 1.25rem; }
-	.sctr-mbar__book.sctr-btn { flex: none; font-size: 1.1rem; padding: 0.65em 1em; }
+	.sctr-mbar__call svg { width: 1.2rem; height: 1.2rem; }
 }
 
 /* ---------- Animace: tiché objevení, přehrává se pokaždé (threshold 0) ---------- */

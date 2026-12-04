@@ -20,19 +20,48 @@
 	 */
 	/* Výška hlavičky pro CSS (sekce jsou aspoň na celou obrazovku pod hlavičkou) */
 	function setHeadVar() {
-		document.documentElement.style.setProperty( '--sctr-head', headerHeight() + 'px' );
+		var root = document.documentElement;
+		root.style.setProperty( '--sctr-head', headerHeight() + 'px' );
+		/* Úvod tak vysoký, aby po otevření stránky bylo pod ním vidět přesně nadpis
+		   „Rides & prices“ a nic dalšího (žádný useknutý text). Počítá se
+		   s hlavičkou a na mobilu i se spodní lištou. */
+		var rides = document.getElementById( 'rides' );
+		var next = rides && rides.querySelector( 'h2 + *' );
+		if ( next ) {
+			var bar = document.querySelector( '.sctr-mbar' );
+			var barH = bar && getComputedStyle( bar ).display !== 'none' ? bar.offsetHeight : 0;
+			var peek = next.getBoundingClientRect().top - rides.getBoundingClientRect().top - 4; // konec těsně nad textem pod nadpisem
+			root.style.setProperty( '--sctr-hero-h', Math.round( window.innerHeight - headerHeight() - barH - peek ) + 'px' );
+		}
 	}
 	setHeadVar();
 	window.addEventListener( 'resize', setHeadVar );
 
-	/* Roční kalendář u „Where we ride“: vyznačit aktuální měsíc (utažský čas),
-	   ať je správně i ve statickém náhledu. */
-	try {
-		var month = parseInt( new Intl.DateTimeFormat( 'en-US', { timeZone: 'America/Denver', month: 'numeric' } ).format( new Date() ), 10 );
-		document.querySelectorAll( '[data-sctr-month]' ).forEach( function ( el ) {
-			el.classList.toggle( 'is-now', parseInt( el.getAttribute( 'data-sctr-month' ), 10 ) === month );
+	/* Přepínač sezóny u jízd: na začátku otevřít aktuální sezónu (podle
+	   html[data-sctr-season], ať to sedí i ve statickém náhledu), klik přepne. */
+	var rides = document.querySelector( '.sctr-rides[data-sctr-tab]' );
+	if ( rides ) {
+		var tabs = Array.prototype.slice.call( rides.querySelectorAll( '[data-sctr-season-tab]' ) );
+		var selectTab = function ( season, focus ) {
+			rides.setAttribute( 'data-sctr-tab', season );
+			tabs.forEach( function ( t ) {
+				var on = t.getAttribute( 'data-sctr-season-tab' ) === season;
+				t.setAttribute( 'aria-selected', on ? 'true' : 'false' );
+				t.tabIndex = on ? 0 : -1;
+				if ( on && focus ) t.focus();
+			} );
+		};
+		selectTab( document.documentElement.getAttribute( 'data-sctr-season' ) || rides.getAttribute( 'data-sctr-tab' ) );
+		tabs.forEach( function ( t, i ) {
+			t.addEventListener( 'click', function () { selectTab( t.getAttribute( 'data-sctr-season-tab' ) ); } );
+			t.addEventListener( 'keydown', function ( e ) {
+				if ( e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' ) return;
+				e.preventDefault();
+				var next = tabs[ ( i + ( e.key === 'ArrowRight' ? 1 : tabs.length - 1 ) ) % tabs.length ];
+				selectTab( next.getAttribute( 'data-sctr-season-tab' ), true );
+			} );
 		} );
-	} catch ( e ) {}
+	}
 	window.addEventListener( 'load', setHeadVar );
 
 	function scrollToSection( el, instant ) {
